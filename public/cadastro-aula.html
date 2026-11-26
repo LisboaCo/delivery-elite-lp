@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Aula Delivery na Prática | Eric Roza</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <style>
+    /* ABeeZee embutida (sem a folha do Google Fonts, que bloqueava a primeira pintura).
+       swap: o texto aparece na hora com a fonte do sistema e troca quando a ABeeZee chega. */
+    @font-face {
+      font-family:'ABeeZee';
+      font-style:normal;
+      font-weight:400;
+      font-display:swap;
+      src:url(https://fonts.gstatic.com/s/abeezee/v23/esDR31xSG-6AGleN2tukkJUEGpCeGQ.woff2) format('woff2');
+      unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+
+    @font-face {
+      font-family:'ABeeZee';
+      font-style:normal;
+      font-weight:400;
+      font-display:swap;
+      src:url(https://fonts.gstatic.com/s/abeezee/v23/esDR31xSG-6AGleN2tWkkJUEGpA.woff2) format('woff2');
+      unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+
+    :root {
+      --red: #d7192b;
+      --red-dark: #b81222;
+      --bg: #f7f7f8;
+      --text: #202124;
+      --gray: #62656b;
+      --border: #d5d7dc;
+    }
+
+    * {
+      box-sizing:border-box;
+    }
+
+    html {
+      background:#0d0d0d;
+      -webkit-text-size-adjust:100%;
+      scroll-behavior:smooth;
+    }
+
+    body {
+      margin:0;
+      color:#ebebeb;
+      font-family:'ABeeZee', sans-serif;
+      line-height:1.5;
+    }
+
+    button,
+    input,
+    summary {
+      -webkit-tap-highlight-color:transparent;
+    }
+
+    button,
+    input {
+      font:inherit;
+    }
+
+    button {
+      touch-action:manipulation;
+    }
+
+    button[hidden] {
+      display:none !important;
+    }
+
+    .site-header {
+      max-width:680px;
+      margin:auto;
+      padding:24px 28px 0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+
+    .brand {
+      font-size:16px;
+      font-weight:400;
+      letter-spacing:-.3px;
+    }
+
+    .brand strong {
+      font-weight:700;
+      white-space:nowrap;
+    }
+
+    .brand span {
+      color:#d8b131;
+    }
+
+    .header-note {
+      font-size:13px;
+      color:#c2c2c2;
+    }
+
+    #progress-track {
+      height:4px;
+      max-width:624px;
+      margin:20px auto 0;
+      background:#111111;
+      border-radius:8px;
+      overflow:hidden;
+    }
+
+    #progress-bar {
+      height:100%;
+      width:0;
+      background:#28210b;
+      transition:width .25s ease;
+    }
+
+    .step {
+      width:100%;
+      padding:32px 28px 40px;
+    }
+
+    .step-inner {
+      max-width:624px;
+      margin:auto;
+    }
+
+    .step-count {
+      font-size:14px;
+      color:#c2c2c2;
+      margin-bottom:20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+
+    .step-count b {
+      font-weight:400;
+      color:#d8b131;
+    }
+
+    .intro {
+      margin-bottom:26px;
+    }
+
+    .intro .eyebrow {
+      font-size:14px;
+      margin:0 0 8px;
+      color:#c2c2c2;
+    }
+
+    .headline {
+      font-size:32px;
+      line-height:1.25;
+      letter-spacing:-.65px;
+      font-weight:400;
+      margin:0;
+    }
+
+    .headline b {
+      font-weight:700;
+    }
+
+    .intro-note {
+      font-size:15px;
+      color:#c2c2c2;
+      margin:12px 0 0;
+    }
+
+    .perks {
+      list-style:none;
+      margin:14px 0 0;
+      padding:0;
+      font-size:16px;
+      line-height:1.4;
+    }
+
+    .perks li {
+      display:flex;
+      gap:8px;
+    }
+
+    .perks li+li {
+      margin-top:5px;
+    }
+
+    .perks span {
+      flex:none;
+      width:1.35em;
+      text-align:center;
+    }
+
+    .bullets {
+      font-size:16px;
+      line-height:1.7;
+      margin:6px 0 0;
+      padding:12px 16px;
+      background:#0b0b0b;
+      border:1px solid #333333;
+      border-radius:12px;
+    }
+
+    .question-title {
+      display:block;
+      font-size:27px;
+      font-weight:400;
+      line-height:1.3;
+      letter-spacing:-.4px;
+      margin:0 0 12px;
+      outline:none;
+    }
+
+    .intro+.question-title {
+      font-size:23px;
+    }
+
+    .question-help {
+      font-size:15px;
+      color:#c2c2c2;
+      margin:0 0 20px;
+    }
+
+    .required-mark {
+      display:none;
+    }
+
+    .field {
+      display:block;
+      width:100%;
+      min-width:0;
+      min-height:58px;
+      padding:15px 16px;
+      border:1.5px solid #333333;
+      border-radius:12px;
+      background:#0b0b0b;
+      color:#ebebeb;
+      font-size:18px;
+      outline:none;
+      scroll-margin:24px;
+    }
+
+    .field::placeholder {
+      color:#b7b7b7;
+      opacity:1;
+    }
+
+    .field:focus {
+      border-color:#c9a326;
+      box-shadow:0 0 0 3px rgba(201,163,38,0.08);
+    }
+
+    .field[aria-invalid=true] {
+      border-color:#c9a326;
+    }
+
+    .phone-row {
+      display:flex;
+      align-items:stretch;
+      gap:10px;
+    }
+
+    .cc {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      font-size:16px;
+      padding:0 13px;
+      border:1.5px solid #333333;
+      border-radius:12px;
+      background:#0b0b0b;
+      white-space:nowrap;
+    }
+
+    .options {
+      display:grid;
+      gap:10px;
+    }
+
+    .option {
+      width:100%;
+      min-height:60px;
+      padding:15px 16px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      border:1.5px solid #333333;
+      border-radius:12px;
+      background:#0b0b0b;
+      color:#ebebeb;
+      font-size:17px;
+      line-height:1.4;
+      text-align:left;
+      cursor:pointer;
+      transition:border-color .15s, background .15s;
+    }
+
+    .option::after {
+      content:'';
+      width:19px;
+      height:19px;
+      border:1.5px solid #333333;
+      border-radius:50%;
+      margin-left:auto;
+      flex:none;
+    }
+
+    .option.selected {
+      border-color:#c9a326;
+      background:#211c0d;
+    }
+
+    .option.selected::after {
+      border:5px solid #c9a326;
+      background:#0b0b0b;
+    }
+
+    .letter {
+      display:grid;
+      place-items:center;
+      flex:none;
+      width:26px;
+      height:26px;
+      background:#0e0e0e;
+      border-radius:5px;
+      color:#c2c2c2;
+      font-size:13px;
+    }
+
+    .btn-row {
+      margin-top:20px;
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:16px;
+    }
+
+    .btn {
+      min-height:56px;
+      min-width:180px;
+      padding:14px 24px;
+      background:#c9a326;
+      color:#0b0b0b;
+      border:0;
+      border-radius:12px;
+      font-size:18px;
+      font-weight:700;
+      cursor:pointer;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+    }
+
+    .btn::after {
+      content:'→';
+      font-size:22px;
+      font-weight:400;
+    }
+
+    .btn:disabled {
+      opacity:.65;
+      cursor:default;
+    }
+
+    .hint {
+      color:#c2c2c2;
+      font-size:14px;
+    }
+
+    .hint b {
+      font-weight:400;
+      border:1px solid #333333;
+      padding:2px 5px;
+      border-radius:4px;
+    }
+
+    .nav-arrows {
+      max-width:680px;
+      margin:0 auto;
+      padding:0 28px 28px;
+    }
+
+    .nav-arrows button {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      min-height:48px;
+      padding:8px 12px;
+      margin-left:-12px;
+      background:transparent;
+      border:0;
+      border-radius:8px;
+      color:#c2c2c2;
+      font-size:15px;
+      cursor:pointer;
+    }
+
+    .error-msg {
+      color:#d8b131;
+      font-size:14px;
+      line-height:1.5;
+      margin-top:10px;
+      display:none;
+    }
+
+    button:focus-visible,
+    summary:focus-visible {
+      outline:3px solid #c9a326;
+      outline-offset:4px;
+    }
+
+    @media(hover:hover) {
+      .option:hover {
+        border-color:#c9a326;
+        background:#211c0d;
+      }
+
+      .btn:hover {
+        background:#c9a326;color:#0b0b0b;}
+
+      .nav-arrows button:hover {
+        background:#101010;
+      }
+    }
+
+    @media(max-width:640px) {
+      .site-header {
+        padding:14px 20px 0;
+        padding-top:max(14px, env(safe-area-inset-top));
+      }
+
+      .header-note {
+        font-size:12px;
+      }
+
+      #progress-track {
+        margin:12px 20px 0;
+      }
+
+      .step {
+        padding:16px 20px 8px;
+      }
+
+      .step-count {
+        margin-bottom:14px;
+      }
+
+      .headline {
+        font-size:clamp(23px, 6.4vw, 28px);
+        line-height:1.24;
+      }
+
+      .intro {
+        margin-bottom:16px;
+      }
+
+      .intro-note {
+        font-size:13px;
+        line-height:1.4;
+        margin-top:8px;
+      }
+
+      .intro .eyebrow {
+        font-size:14px;
+        margin-bottom:4px;
+      }
+
+      .perks {
+        margin-top:10px;
+        font-size:14.5px;
+        line-height:1.35;
+      }
+
+      .perks li+li {
+        margin-top:3px;
+      }
+
+      .question-title {
+        font-size:25px;
+        line-height:1.3;
+      }
+
+      .intro+.question-title {
+        font-size:21px;
+        margin-bottom:10px;
+      }
+
+      .question-help {
+        font-size:15px;
+        margin-bottom:18px;
+      }
+
+      .field {
+        font-size:17px;
+        min-height:56px;
+      }
+
+      .btn-row {
+        margin-top:16px;
+      }
+
+      .btn {
+        width:100%;
+        min-height:56px;
+      }
+
+      .hint,
+      .letter {
+        display:none;
+      }
+
+      .option {
+        min-height:58px;
+        font-size:16px;
+      }
+
+      .nav-arrows {
+        padding:12px 20px max(20px, env(safe-area-inset-bottom));
+      }
+    }
+
+    /* Celular com pouca altura útil (navegador do Instagram/Facebook em telas menores):
+       aperta o topo e os bullets pra o campo de nome + Continuar seguirem sem rolar. */
+    @media(max-height:600px) and (max-width:640px) {
+      .step-count {
+        margin-bottom:10px;
+      }
+
+      .headline {
+        font-size:clamp(21px, 6vw, 24px);
+      }
+
+      .perks {
+        margin-top:8px;
+        font-size:13.5px;
+        line-height:1.3;
+      }
+
+      .perks li+li {
+        margin-top:2px;
+      }
+
+      .intro {
+        margin-bottom:12px;
+      }
+    }
+
+    @media(max-height:500px) and (max-width:640px) {
+      .site-header {
+        padding-top:12px;
+      }
+
+      .step {
+        padding-top:16px;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        scroll-behavior:auto !important;
+        transition:none !important;
+      }
+    }
+  
+.hero-art{filter:grayscale(1) brightness(.45)}
+
+    .consent{font-size:13.5px;line-height:1.5;color:#c2c2c2;margin:14px 0 0}
+    .previa{margin:0;background:#28210b;color:#f0d06a;text-align:center;font-size:14px;padding:8px 16px}
+    .brand strong span{color:#d8b131}
+    #progress-track{background:#2a2a2a}
+    #progress-bar{background:#c9a326}
+    a.btn{text-decoration:none}
+    .headline:focus,.question-title:focus{outline:none}
+</style>
+</head>
+
+<body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WG68M2TS" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <p id="faixa-previa" class="previa" hidden>PRÉVIA: nenhum cadastro é enviado</p>
+  <header class="site-header">
+    <div class="brand"><strong>Delivery <span>na Prática</span></strong> com Eric Roza</div>
+  </header>
+  <div id="progress-track" role="progressbar" aria-label="Progresso do formulário" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0">
+    <div id="progress-bar"></div>
+  </div>
+  <main id="steps-container"></main>
+  <div class="nav-arrows"><button id="prevBtn" type="button" aria-label="Voltar à pergunta anterior">← Voltar</button></div>
+
+  <script>
+    "use strict";
+    /* =========================================================
+       CONFIGURAÇÃO. Nasce em prévia: não envia nada e não mede nada.
+       Para ligar: modo "ativo" e o endpoint do n8n preenchido.
+       ========================================================= */
+    const CONFIG = {
+      modo: "previa",
+      endpoint: "",
+      eventId: "aula-funil-b-v4",
+      consentVersion: "aula-2026-11-v1",
+      aula: "https://lp.deliveryelite.com.br/aula",
+      gtm: "GTM-WG68M2TS"
+    };
+    const ativo = CONFIG.modo === "ativo" && /^https:\/\//.test(CONFIG.endpoint);
+
+    /* Perguntas 4 e 5 mudam conforme o perfil respondido na 3. */
+    const RAMOS = {
+      "Quero ser gestor de delivery": {
+        id: "aspirante",
+        experiencia: { question: "Você já trabalhou com delivery?", options: ["Nunca trabalhei", "Já trabalhei em loja ou restaurante", "Trabalho com marketing ou tráfego", "Outro"] },
+        foco: { question: "O que você busca com a gestão de delivery?", options: ["Uma renda extra", "Uma nova profissão", "Um serviço a mais para vender", "Ainda não sei"] }
+      },
+      "Já sou gestor de delivery": {
+        id: "gestor",
+        experiencia: { question: "Quantas lojas você atende hoje?", options: ["Nenhuma no momento", "De 1 a 3", "De 4 a 10", "Mais de 10"] },
+        foco: { question: "O que mais trava o seu trabalho hoje?", options: ["Conseguir clientes", "Entregar resultado", "Cobrar melhor", "Dar conta de mais lojas"] }
+      },
+      "Tenho um delivery ou restaurante": {
+        id: "dono",
+        experiencia: { question: "Quanto a sua loja vende por mês no delivery?", options: ["Até R$ 20 mil", "R$ 20 mil a R$ 50 mil", "R$ 50 mil a R$ 100 mil", "Acima de R$ 100 mil"] },
+        foco: { question: "O que mais trava a sua loja hoje?", options: ["Vender mais", "Sobrar dinheiro no fim do mês", "Operação e equipe", "Aparecer nos aplicativos"] }
+      }
+    };
+    const PERGUNTAS = [
+      { type: "text", key: "nome", question: "Como podemos te chamar?", placeholder: "Seu nome", intro: '<p class="eyebrow">Aula gratuita com Eric Roza</p><div class="headline">Como achar o que trava uma loja no delivery e <b>montar o plano para ela crescer.</b></div><p class="intro-note">Responda 6 perguntas rápidas e a aula abre em seguida.</p>' },
+      { type: "phone", key: "whatsapp", question: "Qual é o seu WhatsApp?", placeholder: "(11) 98765-4321" },
+      { type: "choice", key: "perfil", question: "Qual é o seu momento?", options: Object.keys(RAMOS) },
+      { type: "choice", key: "experiencia" },
+      { type: "choice", key: "foco" },
+      { type: "choice", key: "quando", question: "Quando você quer começar?", options: ["Agora", "Nos próximos 30 dias", "Ainda estou pesquisando"] }
+    ];
+    const ramo = () => RAMOS[respostas.perfil];
+    const pergunta = (i) => { const p = PERGUNTAS[i]; return (p.key === "experiencia" || p.key === "foco") ? { ...p, ...ramo()[p.key] } : p; };
+
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const fone = (v) => String(v || "").replace(/\D/g, "").replace(/^55(?=\d{11}$)/, "");
+    const foneValido = (v) => /^[1-9]\d9\d{8}$/.test(fone(v));
+    function mascara(v) { const d = fone(v).slice(0, 11); if (d.length < 3) return d; if (d.length < 8) return `(${d.slice(0, 2)}) ${d.slice(2)}`; return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`; }
+
+    /* UTMs: da URL, e na falta delas as que o tracking.js do site guardou no navegador. */
+    const CHAVES = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id", "campaign_id", "adset_id", "ad_id", "placement", "fbclid", "gclid"];
+    const utms = (() => {
+      const q = new URLSearchParams(location.search), o = {};
+      CHAVES.forEach((k) => { if (q.get(k)) o[k] = q.get(k).slice(0, 500); });
+      if (Object.keys(o).length) return o;
+      try { const g = JSON.parse(localStorage.getItem("de_utm") || "{}"); CHAVES.forEach((k) => { if (g[k]) o[k] = String(g[k]).slice(0, 500); }); } catch { /* sem armazenamento */ }
+      return o;
+    })();
+    const linkAula = () => { const u = new URL(CONFIG.aula); Object.entries(utms).forEach(([k, v]) => u.searchParams.set(k, v)); return u.toString(); };
+
+    /* Medição só com o modo ativo. Nome e telefone nunca vão ao dataLayer.
+       Não usar "lead_qualificado" aqui: esse evento dispara o Make e o Kommo do /cadastro-v2. */
+    window.dataLayer = window.dataLayer || [];
+    if (ativo) { dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" }); const t = document.createElement("script"); t.async = true; t.src = "https://www.googletagmanager.com/gtm.js?id=" + CONFIG.gtm; document.head.append(t); }
+    const medir = (event, extra = {}) => { if (ativo) dataLayer.push({ event, funil: CONFIG.eventId, ...utms, ...extra }); };
+
+    let respostas = {}, atual = 0, enviado = false, pedido = null;
+    const RASCUNHO = "de_cadastro_aula";
+    try { const g = JSON.parse(sessionStorage.getItem(RASCUNHO) || "null"); if (g && g.respostas) { respostas = g.respostas; atual = Math.min(g.atual || 0, PERGUNTAS.length - 1); if (atual > 2 && !ramo()) atual = 2; } } catch { /* sem armazenamento */ }
+    const guardar = () => { try { sessionStorage.setItem(RASCUNHO, JSON.stringify({ respostas, atual })); } catch { /* sem armazenamento */ } };
+
+    const tela = document.getElementById("steps-container"), barra = document.getElementById("progress-bar"), voltar = document.getElementById("prevBtn");
+    document.getElementById("faixa-previa").hidden = ativo;
+
+    function desenhar() {
+      const p = pergunta(atual);
+      medir("aula_cadastro_etapa", { etapa: atual + 1, chave: p.key });
+      let h = `<div class="step active"><div class="step-inner"><div class="step-count"><span>Pergunta <b>${atual + 1}</b> de ${PERGUNTAS.length}</span>${p.type === "choice" ? "<span>Toque para escolher</span>" : ""}</div>${p.intro ? `<div class="intro">${p.intro}</div>` : ""}<h1 class="question-title" id="questionTitle" tabindex="-1">${p.question}</h1>`;
+      if (p.type === "text") h += `<input class="field" id="campo" maxlength="80" autocomplete="given-name" type="text" placeholder="${p.placeholder}" aria-labelledby="questionTitle" aria-describedby="erro" enterkeyhint="next">`;
+      if (p.type === "phone") h += `<div class="phone-row"><div class="cc">🇧🇷 +55</div><input class="field" id="campo" type="tel" maxlength="20" inputmode="tel" autocomplete="tel-national" placeholder="${p.placeholder}" aria-labelledby="questionTitle" aria-describedby="erro consentimento" enterkeyhint="next"></div><p class="consent" id="consentimento">Ao continuar, você aceita que a Delivery Elite guarde estes dados e fale com você pelo WhatsApp sobre esta aula e a Formação. Para sair, é só responder SAIR.</p>`;
+      if (p.type === "choice") h += `<div class="options">${p.options.map((o, i) => `<button type="button" class="option ${respostas[p.key] === o ? "selected" : ""}" data-v="${esc(o)}"><span class="letter" aria-hidden="true">${String.fromCharCode(65 + i)}</span><span>${esc(o)}</span></button>`).join("")}</div>`;
+      h += `<div class="error-msg" role="alert" id="erro"></div>`;
+      if (p.type !== "choice") h += `<div class="btn-row"><button class="btn" id="seguir" type="button">Continuar</button></div>`;
+      tela.innerHTML = h + "</div></div>";
+      window.scrollTo(0, 0);
+      barra.style.width = (atual / PERGUNTAS.length * 100) + "%";
+      document.getElementById("progress-track").setAttribute("aria-valuenow", atual);
+      voltar.hidden = atual === 0;
+      const campo = document.getElementById("campo");
+      if (campo) {
+        campo.value = respostas[p.key] || "";
+        campo.addEventListener("input", () => {
+          if (p.type === "phone") { const fim = campo.selectionStart === campo.value.length; campo.value = mascara(campo.value); if (fim) campo.setSelectionRange(campo.value.length, campo.value.length); }
+          respostas[p.key] = campo.value; guardar(); campo.removeAttribute("aria-invalid"); document.getElementById("erro").style.display = "none";
+        });
+        if (atual > 0 && !matchMedia("(pointer: coarse)").matches) campo.focus({ preventScroll: true });
+        document.getElementById("seguir").addEventListener("click", avancar);
+      } else document.getElementById("questionTitle").focus({ preventScroll: true });
+      tela.querySelectorAll(".option").forEach((b) => b.addEventListener("click", () => {
+        if (p.key === "perfil" && respostas.perfil !== b.dataset.v) { delete respostas.experiencia; delete respostas.foco; }
+        respostas[p.key] = b.dataset.v; avancar();
+      }));
+    }
+
+    function valida(p) {
+      const v = String(respostas[p.key] || "").trim();
+      if (p.type === "text") return (v.match(/\p{L}/gu) || []).length >= 2 ? "" : "Preencha seu nome para continuar.";
+      if (p.type === "phone") return foneValido(v) ? "" : "Informe um celular com DDD, com 11 dígitos.";
+      return v ? "" : "Escolha uma opção para continuar.";
+    }
+    function avancar() {
+      const p = pergunta(atual), erro = valida(p);
+      if (erro) { const e = document.getElementById("erro"); e.textContent = erro; e.style.display = "block"; const c = document.getElementById("campo"); if (c) { c.setAttribute("aria-invalid", "true"); c.focus(); } return; }
+      if (atual < PERGUNTAS.length - 1) { atual++; guardar(); desenhar(); } else concluir();
+    }
+    voltar.addEventListener("click", () => { if (atual > 0) { atual--; guardar(); desenhar(); } });
+    document.addEventListener("keydown", (e) => {
+      if (enviado || e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
+      if (e.key === "Enter" && !e.target.closest("button, a")) { e.preventDefault(); avancar(); return; }
+      const p = pergunta(atual);
+      if (p.type === "choice" && e.key.length === 1) { const b = tela.querySelectorAll(".option")[e.key.toUpperCase().charCodeAt(0) - 65]; if (b) { e.preventDefault(); b.click(); } }
+    });
+
+    function corpo() {
+      pedido = pedido || crypto.randomUUID();
+      return {
+        event_id: CONFIG.eventId, request_id: pedido, name: respostas.nome.trim().replace(/\s+/g, " "), whatsapp: fone(respostas.whatsapp),
+        consent: true, consent_version: CONFIG.consentVersion, submitted_at: new Date().toISOString(), utms,
+        respostas: { perfil: ramo().id, experiencia: respostas.experiencia, foco: respostas.foco, quando: respostas.quando }
+      };
+    }
+    async function enviar() {
+      for (let i = 0; i < 2; i++) {
+        try {
+          const r = await fetch(CONFIG.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corpo()), signal: AbortSignal.timeout(9000), keepalive: true });
+          const j = await r.json();
+          if (r.ok && j.ok === true && j.registrationId) return true;
+        } catch { /* tenta de novo uma vez */ }
+      }
+      return false;
+    }
+    async function concluir() {
+      enviado = true; voltar.hidden = true; barra.style.width = "100%";
+      document.getElementById("progress-track").setAttribute("aria-valuenow", PERGUNTAS.length);
+      const nome = esc(respostas.nome.trim().split(" ")[0]);
+      tela.innerHTML = `<div class="step active"><div class="step-inner"><div class="headline" id="fim" tabindex="-1">${ativo ? "Abrindo a sua aula" : "Tudo certo"}, ${nome}.</div><div class="bullets" style="margin-top:18px" id="fimtxt">${ativo ? "Só um instante." : "Esta é uma prévia. Nenhum cadastro foi enviado."}</div><div class="btn-row"><a class="btn" id="aula" href="${esc(linkAula())}" style="text-decoration:none">Assistir à aula</a></div></div></div>`;
+      document.getElementById("fim").focus({ preventScroll: true });
+      if (!ativo) return;
+      const ok = await enviar();
+      /* Lead só depois do cadastro confirmado. Se o cadastro falhar, a pessoa vê a aula do mesmo jeito. */
+      if (ok) { medir("aula_cadastro_ok", { perfil: ramo().id, quando: respostas.quando }); try { if (typeof fbq === "function") fbq("track", "Lead", { content_name: CONFIG.eventId }); } catch { /* sem pixel */ } try { sessionStorage.removeItem(RASCUNHO); } catch { /* ok */ } }
+      else medir("aula_cadastro_erro", { perfil: ramo().id });
+      setTimeout(() => location.assign(linkAula()), 700);
+    }
+    desenhar();
+  </script>
+</body>
+
+</html>
